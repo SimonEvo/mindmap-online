@@ -1,0 +1,33 @@
+/* Overrides for mind-elixir. Imported AFTER 'mind-elixir/style.css' so these win
+   on equal specificity. mind-elixir pans via CSS transform (not scroll), so we
+   pan with its move() API in JS rather than overflow:auto. */
+
+/* Grab cursor while panning empty canvas (class toggled from JS). */
+.map-container.panning,
+.map-container.panning * {
+  cursor: grabbing !important;
+}
+
+/* ---- Per-level node boxes ---- */
+/* Root: dark filled box. */
+.map-container me-root me-tpc {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 2px solid #1e293b !important;
+}
+/* Level 1 (main topics): white box with light border. */
+.map-container me-main > me-wrapper > me-parent > me-tpc {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border: 2px solid #cbd5e1 !important;
+}
+/* Level 2 ONLY: transparent box with border.
+   Direct-child chain anchored at me-main matches exactly one me-children deep,
+   so level 3+ are left bare (mind-elixir default, no box). */
+.map-container me-main > me-wrapper > me-children > me-wrapper > me-parent > me-tpc {
+  background-color: transparent !important;
+  color: #334155 !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+}
